@@ -1,0 +1,6 @@
+Flask
+joblib
+numpy
+keybert
+sentence-transformers
+scikit-learn

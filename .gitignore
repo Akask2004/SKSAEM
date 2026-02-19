@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Local model artifact (too large for normal GitHub pushes)
+regression_model_RandomForest.pkl

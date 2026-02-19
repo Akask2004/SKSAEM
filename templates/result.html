@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ASAG Results</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f3f6fb;
+            color: #1b1f24;
+        }
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        .summary {
+            border-radius: 10px;
+            padding: 14px;
+            background: #ecfeff;
+            border: 1px solid #a5f3fc;
+            margin-bottom: 16px;
+        }
+        .card {
+            border: 1px solid #d8e0eb;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            background: #fafcff;
+        }
+        .meta {
+            margin: 6px 0;
+            color: #334155;
+        }
+        a {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            color: #0f766e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Evaluation Result</h1>
+        <div class="summary">
+            <strong>Final Score:</strong> {{ "%.4f"|format(final_score) }}
+        </div>
+
+        {% for row in results %}
+        <div class="card">
+            <strong>Q{{ loop.index }}. {{ row.question }}</strong>
+            <p class="meta"><strong>Your Answer:</strong> {{ row.user_answer if row.user_answer else "No answer submitted." }}</p>
+            <p class="meta"><strong>Reference:</strong> {{ row.reference_answer }}</p>
+            <p class="meta"><strong>Score:</strong> {{ "%.4f"|format(row.score) }}</p>
+        </div>
+        {% endfor %}
+
+        <a href="/">Try Again</a>
+    </div>
+</body>
+</html>
